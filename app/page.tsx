@@ -1,65 +1,61 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-[#0f0d0a] text-white flex flex-col">
+      {/* NAV */}
+      <nav className="flex items-center justify-between px-8 py-5 border-b border-[#2e2820]">
+        <div className="text-2xl font-serif">
+          <span className="text-red-500">বাংগাল</span>Draft
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+        <div className="flex gap-4">
+          <a href="#" className="text-sm text-[#8b7355] hover:text-white transition">Login</a>
+          <a href="#" className="text-sm bg-red-600 hover:bg-red-700 px-4 py-2 rounded transition">
+            Start Free
           </a>
         </div>
-      </main>
-    </div>
+      </nav>
+
+      {/* HERO */}
+      <section className="flex flex-col items-center justify-center flex-1 text-center px-6 py-24">
+        <div className="text-sm uppercase tracking-widest text-[#b8860b] mb-6">
+          বাংলাদেশের প্রথম প্রফেশনাল স্ক্রিনপ্লে রাইটিং অ্যাপ
+        </div>
+        <h1 className="text-5xl md:text-7xl font-serif font-bold mb-6 leading-tight">
+          লেখো তোমার গল্প।<br />
+          <span className="text-red-500">আপন ভাষায়।</span>
+        </h1>
+        <p className="text-lg text-[#8b7355] max-w-xl mb-10">
+          Final Draft-style screenplay formatting meets Google-level Bangla phonetic typing.
+          Built for Bangladeshi and Bengali writers worldwide.
+        </p>
+        <div className="flex gap-4 flex-wrap justify-center">
+          <a href="#" className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded text-lg font-medium transition">
+            শুরু করো বিনামূল্যে →
+          </a>
+          <a href="#" className="border border-[#2e2820] hover:border-[#8b7355] text-[#8b7355] hover:text-white px-8 py-4 rounded text-lg transition">
+            Watch Demo
+          </a>
+        </div>
+      </section>
+
+      {/* FEATURES */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6 px-8 py-16 border-t border-[#2e2820] max-w-5xl mx-auto w-full">
+        {[
+          { icon: "🎬", title: "Final Draft Formatting", desc: "Scene headings, action, dialogue, transitions — all perfectly formatted like industry standard." },
+          { icon: "বা", title: "Bangla Phonetic Typing", desc: "Type in English, get Bangla. Like Google Input — but built right inside your screenplay." },
+          { icon: "☁️", title: "Auto Cloud Save", desc: "Your scripts save automatically. Access from any device, never lose a word." },
+        ].map((f) => (
+          <div key={f.title} className="bg-[#1a1410] border border-[#2e2820] rounded-lg p-6">
+            <div className="text-3xl mb-4">{f.icon}</div>
+            <h3 className="text-lg font-bold mb-2">{f.title}</h3>
+            <p className="text-[#8b7355] text-sm leading-relaxed">{f.desc}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* FOOTER */}
+      <footer className="text-center py-8 text-[#4a3f35] text-sm border-t border-[#2e2820]">
+        © 2026 BangalDraft — bangladraft.com
+      </footer>
+    </main>
   );
 }
